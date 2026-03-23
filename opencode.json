@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-20250514",
+  "mcp": {
+    "gitlab": {
+      "type": "local",
+      "command": ["npx", "-y", "@zereight/mcp-gitlab"],
+      "timeout": 15000,
+      "enabled": true,
+      "environment": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "glpat-7s469IMYXryzdpJ0YpW1TmM6MQpvOjEKdTo3bjI0aQ8.01.1717q312h",
+        "GITLAB_API_URL": "https://gitlab.com/api/v4",
+        "GITLAB_DEFAULT_BRANCH": "master",
+        "HTTPS_PROXY": "",
+        "HTTP_PROXY": "",
+        "NO_PROXY": "localhost,127.0.0.1",
+        "NODE_EXTRA_CA_CERTS": ""
+      }
+    }
+  },
+  "permission": {
+    "gitlab_*": "allow",
+    "edit": "allow",
+    "bash": "ask"
+  },
+  "agent": {
+    "gitlab-engineer": {
+      "mode": "primary",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "description": "Implements changes on feature branches and opens MRs.",
+      "prompt": "{file:./.opencode/prompts/gitlab-engineer.txt}",
+      "tools": {
+        "gitlab_*": true
+      }
+    },
+    "gitlab-planner": {
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "description": "Senior architect for repository analysis.",
+      "prompt": "{file:./.opencode/prompts/gitlab-planner.txt}",
+      "tools": {
+        "gitlab_*": true,
+        "edit": false,
+        "write": false,
+        "bash": false
+      }
+    },
+    "gitlab-reviewer": {
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "description": "Security and code quality reviewer.",
+      "prompt": "{file:./.opencode/prompts/gitlab-reviewer.txt}",
+      "tools": {
+        "gitlab_*": true,
+        "edit": false,
+        "write": false,
+        "bash": false
+      }
+    }
+  }
+}
